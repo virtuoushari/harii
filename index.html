@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow – Team Project Management Dashboard</title>
+    <meta name="description" content="Manage projects, track tasks, and collaborate with your team in a single elegant, real-time dashboard.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- ChartJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-layout">
+        
+        <!-- Sticky Top Navigation Bar -->
+        <header class="top-nav" id="main-top-nav">
+            <div class="nav-left">
+                <button class="menu-toggle-btn" id="sidebar-toggle" aria-label="Toggle Navigation Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i data-lucide="layers" class="logo-svg"></i>
+                    </div>
+                    <span class="logo-text">TaskFlow</span>
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <div class="global-search-container">
+                    <i data-lucide="search" class="search-icon"></i>
+                    <input type="text" id="global-search" placeholder="Search tasks, projects, members... (Press '/' to focus)" aria-label="Global Search">
+                    <span class="search-shortcut">/</span>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <button class="nav-btn" id="theme-toggle" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+                <button class="nav-btn position-relative" id="notifications-toggle" title="Notifications" aria-label="Notifications Panel">
+                    <i data-lucide="bell"></i>
+                    <span class="badge" id="notifications-count">3</span>
+                </button>
+                <button class="nav-btn" id="ai-toggle" title="AI Assistant" aria-label="AI Assistant Panel">
+                    <i data-lucide="sparkles" class="ai-spark-icon"></i>
+                </button>
+                <div class="user-profile-menu" id="profile-dropdown-btn">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80&auto=format&fit=crop&q=80" alt="User Profile Image" class="user-avatar" id="nav-avatar">
+                    <span class="user-name-desktop">Sarah Jenkins</span>
+                    <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    
+                    <!-- Profile Dropdown -->
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <div class="dropdown-header">
+                            <span class="dropdown-user-name">Sarah Jenkins</span>
+                            <span class="dropdown-user-role">Product Manager</span>
+                        </div>
+                        <hr>
+                        <a href="#settings" class="dropdown-item nav-link-trigger" data-target="settings-section">
+                            <i data-lucide="settings"></i> Settings
+                        </a>
+                        <a href="#profile" class="dropdown-item nav-link-trigger" data-target="settings-section" data-tab="profile">
+                            <i data-lucide="user"></i> My Profile
+                        </a>
+                        <hr>
+                        <a href="#" class="dropdown-item text-danger" id="logout-btn">
+                            <i data-lucide="log-out"></i> Log Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar Navigation Drawer -->
+        <aside class="sidebar-nav" id="sidebar-drawer">
+            <div class="sidebar-overlay" id="sidebar-overlay"></div>
+            <div class="sidebar-content">
+                <nav class="sidebar-links">
+                    <a href="#dashboard" class="sidebar-link active nav-link-trigger" data-target="dashboard-section" id="nav-dashboard">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#projects" class="sidebar-link nav-link-trigger" data-target="projects-section" id="nav-projects">
+                        <i data-lucide="folder-kanban"></i>
+                        <span>Projects</span>
+                    </a>
+                    <a href="#tasks" class="sidebar-link nav-link-trigger" data-target="tasks-section" id="nav-tasks">
+                        <i data-lucide="check-square"></i>
+                        <span>Tasks</span>
+                    </a>
+                    <a href="#team" class="sidebar-link nav-link-trigger" data-target="team-section" id="nav-team">
+                        <i data-lucide="users"></i>
+                        <span>Team</span>
+                    </a>
+                    <a href="#calendar" class="sidebar-link nav-link-trigger" data-target="calendar-section" id="nav-calendar">
+                        <i data-lucide="calendar"></i>
+                        <span>Calendar</span>
+                    </a>
+                    <a href="#reports" class="sidebar-link nav-link-trigger" data-target="reports-section" id="nav-reports">
+                        <i data-lucide="bar-chart-3"></i>
+                        <span>Reports</span>
+                    </a>
+                    <a href="#settings" class="sidebar-link nav-link-trigger" data-target="settings-section" id="nav-settings">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer-widget">
+                    <div class="widget-plan-glass">
+                        <div class="widget-header">
+                            <i data-lucide="zap" class="text-secondary"></i>
+                            <span class="widget-title">Pro Workspace</span>
+                        </div>
+                        <p class="widget-desc">92% storage filled. Upgrade to Enterprise for unlimited space.</p>
+                        <div class="progress-bar-container mini">
+                            <div class="progress-fill warning-bg" style="width: 92%"></div>
+                        </div>
+                        <button class="btn btn-secondary btn-xs btn-block mt-3">Upgrade Plan</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="main-content-scroll">
+            <!-- Breadcrumbs / Top Header Info -->
+            <div class="breadcrumb-nav">
+                <span class="breadcrumb-item">TaskFlow</span>
+                <i data-lucide="chevron-right" class="breadcrumb-separator"></i>
+                <span class="breadcrumb-item active" id="current-view-title">Dashboard</span>
+            </div>
+
+            <!-- View Sections -->
+
+            <!-- 1. DASHBOARD HOME SECTION -->
+            <section id="dashboard-section" class="view-section active">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Welcome back, Sarah!</h1>
+                        <p class="view-subtitle">Here is what's happening with your projects today.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button class="btn btn-primary" id="dashboard-quick-add">
+                            <i data-lucide="plus"></i> New Task
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon-wrapper primary-bg-light">
+                            <i data-lucide="folder-kanban" class="text-primary"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Projects</span>
+                            <h2 class="stat-val counter" data-value="12">0</h2>
+                            <span class="stat-trend text-success"><i data-lucide="trending-up"></i> +2 this month</span>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon-wrapper secondary-bg-light">
+                            <i data-lucide="activity" class="text-secondary"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Active Tasks</span>
+                            <h2 class="stat-val counter" data-value="28">0</h2>
+                            <span class="stat-trend text-success"><i data-lucide="trending-up"></i> +5 this week</span>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon-wrapper success-bg-light">
+                            <i data-lucide="check-circle-2" class="text-success"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Completed Tasks</span>
+                            <h2 class="stat-val counter" data-value="142">0</h2>
+                            <span class="stat-trend text-success"><i data-lucide="trending-up"></i> +18% productivity</span>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon-wrapper warning-bg-light">
+                            <i data-lucide="clock" class="text-warning"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Pending Tasks</span>
+                            <h2 class="stat-val counter" data-value="9">0</h2>
+                            <span class="stat-trend text-danger"><i data-lucide="trending-down"></i> Needs attention</span>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon-wrapper danger-bg-light">
+                            <i data-lucide="users" class="text-danger"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Team Members</span>
+                            <h2 class="stat-val counter" data-value="8">0</h2>
+                            <span class="stat-trend text-muted">2 members online</span>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-icon-wrapper info-bg-light">
+                            <i data-lucide="calendar" class="text-info"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Upcoming Deadlines</span>
+                            <h2 class="stat-val counter" data-value="4">0</h2>
+                            <span class="stat-trend text-warning"><i data-lucide="alert-circle"></i> Next in 2 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="dashboard-grid-charts">
+                    <div class="glass-card chart-card-wrapper col-span-2">
+                        <div class="chart-header">
+                            <h3 class="card-title">Project Progress</h3>
+                            <span class="text-muted text-xs">Milestones completed over time</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="projectProgressChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card chart-card-wrapper">
+                        <div class="chart-header">
+                            <h3 class="card-title">Task Status</h3>
+                            <span class="text-muted text-xs">Active vs Done</span>
+                        </div>
+                        <div class="chart-container-pie">
+                            <canvas id="taskStatusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card chart-card-wrapper">
+                        <div class="chart-header">
+                            <h3 class="card-title">Weekly Productivity</h3>
+                            <span class="text-muted text-xs">Workload per day</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="weeklyProductivityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-card chart-card-wrapper col-span-2">
+                        <div class="chart-header">
+                            <h3 class="card-title">Team Performance</h3>
+                            <span class="text-muted text-xs">Monthly output rate per member</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="teamPerformanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Split Grid: Files and Recent Activities -->
+                <div class="dashboard-split-grid">
+                    <!-- Recent Files -->
+                    <div class="glass-card flex-column">
+                        <div class="panel-header">
+                            <h3 class="card-title"><i data-lucide="file-text" class="text-primary mr-2"></i>Recent Files</h3>
+                            <div class="file-upload-drag" id="dashboard-upload-zone">
+                                <i data-lucide="upload-cloud"></i>
+                                <span>Upload</span>
+                                <input type="file" id="dashboard-file-input" class="hidden">
+                            </div>
+                        </div>
+                        <div class="recent-files-list mt-3" id="recent-files-container">
+                            <!-- Files dynamically populated -->
+                            <div class="skeleton-row"></div>
+                            <div class="skeleton-row"></div>
+                            <div class="skeleton-row"></div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Feed -->
+                    <div class="glass-card flex-column">
+                        <div class="panel-header">
+                            <h3 class="card-title"><i data-lucide="activity" class="text-secondary mr-2"></i>Activity Feed</h3>
+                            <span class="badge success-bg">Realtime</span>
+                        </div>
+                        <div class="activity-timeline mt-4" id="activity-timeline-container">
+                            <!-- Activities dynamically populated -->
+                            <div class="skeleton-timeline"></div>
+                            <div class="skeleton-timeline"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. PROJECTS SECTION -->
+            <section id="projects-section" class="view-section">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Projects</h1>
+                        <p class="view-subtitle">Track and organize company initiatives and milestones.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button class="btn btn-primary" id="btn-new-project">
+                            <i data-lucide="plus"></i> New Project
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projects Filters -->
+                <div class="filters-bar glass-card">
+                    <div class="search-input-wrapper">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="project-search" placeholder="Search projects by name or description...">
+                    </div>
+                    <div class="filter-actions">
+                        <select id="project-filter-status" class="filter-select" aria-label="Filter by Status">
+                            <option value="all">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="On Hold">On Hold</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                        <select id="project-filter-priority" class="filter-select" aria-label="Filter by Priority">
+                            <option value="all">All Priorities</option>
+                            <option value="High">High Priority</option>
+                            <option value="Medium">Medium Priority</option>
+                            <option value="Low">Low Priority</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="projects-grid mt-4" id="projects-container">
+                    <!-- Project cards will render here -->
+                    <div class="loading-skeleton-grid">
+                        <div class="glass-card skeleton-card"></div>
+                        <div class="glass-card skeleton-card"></div>
+                        <div class="glass-card skeleton-card"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. TASKS SECTION (KANBAN) -->
+            <section id="tasks-section" class="view-section">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Task Board</h1>
+                        <p class="view-subtitle">Drag and drop cards to update status and monitor workflow items.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button class="btn btn-primary" id="btn-quick-add-task">
+                            <i data-lucide="plus"></i> Quick Add Task
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tasks Search & Filters -->
+                <div class="filters-bar glass-card">
+                    <div class="search-input-wrapper">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="task-search" placeholder="Search tasks by title, label, or member...">
+                    </div>
+                    <div class="filter-actions">
+                        <select id="task-filter-priority" class="filter-select" aria-label="Filter by Priority">
+                            <option value="all">All Priorities</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                        <select id="task-filter-assignee" class="filter-select" aria-label="Filter by Assignee">
+                            <option value="all">All Assignees</option>
+                            <!-- Options filled dynamically -->
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Kanban Board Outer Scroll -->
+                <div class="kanban-wrapper mt-4">
+                    <div class="kanban-board">
+                        
+                        <!-- column 1: To Do -->
+                        <div class="kanban-column" data-status="todo">
+                            <div class="column-header">
+                                <div class="column-title-group">
+                                    <span class="column-indicator todo-dot"></span>
+                                    <h3 class="column-title">To Do</h3>
+                                    <span class="column-count" id="count-todo">0</span>
+                                </div>
+                                <button class="add-task-inline-btn" data-status="todo" title="Add task to To Do">
+                                    <i data-lucide="plus"></i>
+                                </button>
+                            </div>
+                            <div class="kanban-cards-container" id="container-todo">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- column 2: In Progress -->
+                        <div class="kanban-column" data-status="progress">
+                            <div class="column-header">
+                                <div class="column-title-group">
+                                    <span class="column-indicator progress-dot"></span>
+                                    <h3 class="column-title">In Progress</h3>
+                                    <span class="column-count" id="count-progress">0</span>
+                                </div>
+                                <button class="add-task-inline-btn" data-status="progress" title="Add task to In Progress">
+                                    <i data-lucide="plus"></i>
+                                </button>
+                            </div>
+                            <div class="kanban-cards-container" id="container-progress">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- column 3: Review -->
+                        <div class="kanban-column" data-status="review">
+                            <div class="column-header">
+                                <div class="column-title-group">
+                                    <span class="column-indicator review-dot"></span>
+                                    <h3 class="column-title">Review</h3>
+                                    <span class="column-count" id="count-review">0</span>
+                                </div>
+                                <button class="add-task-inline-btn" data-status="review" title="Add task to Review">
+                                    <i data-lucide="plus"></i>
+                                </button>
+                            </div>
+                            <div class="kanban-cards-container" id="container-review">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- column 4: Completed -->
+                        <div class="kanban-column" data-status="completed">
+                            <div class="column-header">
+                                <div class="column-title-group">
+                                    <span class="column-indicator completed-dot"></span>
+                                    <h3 class="column-title">Completed</h3>
+                                    <span class="column-count" id="count-completed">0</span>
+                                </div>
+                                <button class="add-task-inline-btn" data-status="completed" title="Add task to Completed">
+                                    <i data-lucide="plus"></i>
+                                </button>
+                            </div>
+                            <div class="kanban-cards-container" id="container-completed">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. TEAM SECTION -->
+            <section id="team-section" class="view-section">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Team Directory</h1>
+                        <p class="view-subtitle">Monitor team bandwidth, online status, and monthly productivity outputs.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button class="btn btn-primary" id="btn-invite-member">
+                            <i data-lucide="user-plus"></i> Invite Member
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Team Filters -->
+                <div class="filters-bar glass-card">
+                    <div class="search-input-wrapper">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="team-search" placeholder="Search team members by name, role, or email...">
+                    </div>
+                    <div class="filter-actions">
+                        <select id="team-filter-status" class="filter-select" aria-label="Filter by Status">
+                            <option value="all">All Statuses</option>
+                            <option value="online">Online</option>
+                            <option value="offline">Offline</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Team Grid -->
+                <div class="team-grid mt-4" id="team-container">
+                    <!-- Cards populated via app.js -->
+                </div>
+            </section>
+
+            <!-- 5. CALENDAR SECTION -->
+            <section id="calendar-section" class="view-section">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Calendar Schedule</h1>
+                        <p class="view-subtitle">Coordinate deadlines, project milestones, and critical team events.</p>
+                    </div>
+                    <div class="view-actions">
+                        <button class="btn btn-primary" id="btn-add-event">
+                            <i data-lucide="calendar-plus"></i> Add Event
+                        </button>
+                    </div>
+                </div>
+
+                <div class="calendar-split-container mt-4">
+                    <!-- The Interactive Grid -->
+                    <div class="glass-card calendar-card flex-column">
+                        <div class="calendar-header-controls">
+                            <button class="icon-btn" id="cal-prev-month" aria-label="Previous Month"><i data-lucide="chevron-left"></i></button>
+                            <h3 class="calendar-month-year" id="calendar-month-year-label">July 2026</h3>
+                            <button class="icon-btn" id="cal-next-month" aria-label="Next Month"><i data-lucide="chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-weekdays">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+                        <div class="calendar-days-grid" id="calendar-days-container">
+                            <!-- Rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Side events tracker list -->
+                    <div class="glass-card calendar-sidebar flex-column">
+                        <h3 class="card-title mb-3">Schedule Events</h3>
+                        <div class="events-list-container" id="calendar-events-list">
+                            <!-- Dynamically populated from state -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. REPORTS SECTION -->
+            <section id="reports-section" class="view-section">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Performance Reports</h1>
+                        <p class="view-subtitle">Download and review high-level organizational outputs and productivity logs.</p>
+                    </div>
+                    <div class="view-actions">
+                        <!-- UI Only buttons -->
+                        <button class="btn btn-outline btn-download-report" data-type="pdf">
+                            <i data-lucide="file-text" class="text-danger"></i> Export PDF
+                        </button>
+                        <button class="btn btn-outline btn-download-report" data-type="excel">
+                            <i data-lucide="sheet" class="text-success"></i> Export Excel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="reports-summary-cards mt-4">
+                    <div class="glass-card stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Average Productivity Rate</span>
+                            <h2>88.4%</h2>
+                            <p class="text-xs text-success"><i data-lucide="trending-up"></i> +2.3% improvement</p>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Completed This Quarter</span>
+                            <h2>48 Projects</h2>
+                            <p class="text-xs text-muted">Target: 50 projects</p>
+                        </div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">Work Completed Ratio</span>
+                            <h2>94.2%</h2>
+                            <p class="text-xs text-success">Excellent execution standard</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reports-detailed-grid mt-4">
+                    <div class="glass-card flex-column">
+                        <h3 class="card-title mb-3">Weekly Executive Summary</h3>
+                        <div class="summary-details">
+                            <div class="summary-line">
+                                <span>Task Completion Ratio</span>
+                                <strong>86%</strong>
+                            </div>
+                            <div class="progress-bar-container mini mb-3">
+                                <div class="progress-fill" style="width: 86%"></div>
+                            </div>
+                            <div class="summary-line">
+                                <span>Sprint Efficiency</span>
+                                <strong>91%</strong>
+                            </div>
+                            <div class="progress-bar-container mini mb-3">
+                                <div class="progress-fill secondary-bg" style="width: 91%"></div>
+                            </div>
+                            <p class="text-muted text-sm mt-2">Overall team velocities have increased with the deployment of automated workflows. No critical bottlenecks reported.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card flex-column">
+                        <h3 class="card-title mb-3">Monthly Activity Highlights</h3>
+                        <ul class="highlights-list">
+                            <li>
+                                <span class="highlight-date">June 28</span>
+                                <p class="highlight-text">Completed phase 1 launch of SaaS dashboard design assets.</p>
+                            </li>
+                            <li>
+                                <span class="highlight-date">June 15</span>
+                                <p class="highlight-text">Migrated core workflow pipelines from legacy clickup servers.</p>
+                            </li>
+                            <li>
+                                <span class="highlight-date">June 02</span>
+                                <p class="highlight-text">Onboarded 3 team engineers and resolved workspace allocations.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. SETTINGS PAGE SECTION -->
+            <section id="settings-section" class="view-section">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Settings</h1>
+                        <p class="view-subtitle">Configure profile preferences, system themes, notifications, and security protocols.</p>
+                    </div>
+                </div>
+
+                <div class="settings-tabs-container mt-4">
+                    <div class="settings-sidebar glass-card">
+                        <button class="settings-tab-btn active" data-settings-tab="profile">
+                            <i data-lucide="user"></i> Profile Settings
+                        </button>
+                        <button class="settings-tab-btn" data-settings-tab="theme">
+                            <i data-lucide="palette"></i> Theme Customization
+                        </button>
+                        <button class="settings-tab-btn" data-settings-tab="notifications">
+                            <i data-lucide="bell"></i> Notifications Config
+                        </button>
+                        <button class="settings-tab-btn" data-settings-tab="security">
+                            <i data-lucide="shield-check"></i> Security & Access
+                        </button>
+                    </div>
+
+                    <div class="settings-details-pane glass-card">
+                        <!-- Subtab: Profile -->
+                        <div class="settings-pane-content active" id="pane-profile">
+                            <h3 class="card-title mb-4">Profile Information</h3>
+                            <form id="profile-settings-form" class="settings-form">
+                                <div class="profile-pic-uploader mb-4">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="profile-upload-preview" id="settings-avatar-preview">
+                                    <div class="upload-actions">
+                                        <button type="button" class="btn btn-outline btn-xs" id="btn-upload-avatar-trigger">Change photo</button>
+                                        <input type="file" id="profile-avatar-input" class="hidden" accept="image/*">
+                                        <p class="text-xs text-muted mt-2">JPG, GIF or PNG. Max size 2MB</p>
+                                    </div>
+                                </div>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="profile-name">Full Name</label>
+                                        <input type="text" id="profile-name" class="form-control" value="Sarah Jenkins">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-title">Professional Title</label>
+                                        <input type="text" id="profile-title" class="form-control" value="Product Manager">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-email">Email Address</label>
+                                        <input type="email" id="profile-email" class="form-control" value="sarah.j@taskflow.io">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-lang">System Language</label>
+                                        <select id="profile-lang" class="form-control" aria-label="System Language">
+                                            <option value="en">English (US)</option>
+                                            <option value="es">Español</option>
+                                            <option value="fr">Français</option>
+                                            <option value="de">Deutsch</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary mt-4">Save Changes</button>
+                            </form>
+                        </div>
+
+                        <!-- Subtab: Theme -->
+                        <div class="settings-pane-content" id="pane-theme">
+                            <h3 class="card-title mb-4">Theme Customization</h3>
+                            <div class="settings-group mb-4">
+                                <label class="setting-label-bold">Interface Style</label>
+                                <p class="text-muted text-sm mb-3">Choose how TaskFlow should look on your machine.</p>
+                                <div class="theme-select-cards">
+                                    <div class="theme-card active" data-theme-val="dark">
+                                        <div class="theme-preview dark-bg">
+                                            <div class="theme-preview-sidebar"></div>
+                                            <div class="theme-preview-main">
+                                                <div class="preview-box"></div>
+                                            </div>
+                                        </div>
+                                        <span>Dark Mode (Glass)</span>
+                                    </div>
+                                    <div class="theme-card" data-theme-val="light">
+                                        <div class="theme-preview light-bg">
+                                            <div class="theme-preview-sidebar"></div>
+                                            <div class="theme-preview-main">
+                                                <div class="preview-box"></div>
+                                            </div>
+                                        </div>
+                                        <span>Light Mode (Clean)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="settings-group">
+                                <label class="setting-label-bold">Accent Color</label>
+                                <p class="text-muted text-sm mb-3">Select the primary emphasis shade for indicators and selections.</p>
+                                <div class="color-picker-selections">
+                                    <span class="color-badge accent-indigo active" data-color="indigo" title="Indigo"></span>
+                                    <span class="color-badge accent-emerald" data-color="emerald" title="Emerald"></span>
+                                    <span class="color-badge accent-cyan" data-color="cyan" title="Cyan"></span>
+                                    <span class="color-badge accent-rose" data-color="rose" title="Rose"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subtab: Notifications -->
+                        <div class="settings-pane-content" id="pane-notifications">
+                            <h3 class="card-title mb-4">Notifications Preferences</h3>
+                            <div class="settings-group toggle-group mb-3">
+                                <div class="setting-text">
+                                    <label class="setting-label-bold">Email Alerts</label>
+                                    <p class="text-xs text-muted">Send summaries of weekly productivity and reports via email.</p>
+                                </div>
+                                <label class="switch-toggle">
+                                    <input type="checkbox" checked id="notif-email-switch">
+                                    <span class="slider-round"></span>
+                                </label>
+                            </div>
+                            <div class="settings-group toggle-group mb-3">
+                                <div class="setting-text">
+                                    <label class="setting-label-bold">Desktop Reminders</label>
+                                    <p class="text-xs text-muted">Push browser notifications for direct messages and task comments.</p>
+                                </div>
+                                <label class="switch-toggle">
+                                    <input type="checkbox" checked id="notif-desktop-switch">
+                                    <span class="slider-round"></span>
+                                </label>
+                            </div>
+                            <div class="settings-group toggle-group">
+                                <div class="setting-text">
+                                    <label class="setting-label-bold">Deadline Reminders</label>
+                                    <p class="text-xs text-muted">Warn 24 hours prior to project and milestone target dates.</p>
+                                </div>
+                                <label class="switch-toggle">
+                                    <input type="checkbox" checked id="notif-deadline-switch">
+                                    <span class="slider-round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Subtab: Security -->
+                        <div class="settings-pane-content" id="pane-security">
+                            <h3 class="card-title mb-4">Security Settings</h3>
+                            <form id="security-settings-form" class="settings-form">
+                                <div class="form-group">
+                                    <label for="sec-curr-password">Current Password</label>
+                                    <input type="password" id="sec-curr-password" class="form-control" placeholder="••••••••">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label for="sec-new-password">New Password</label>
+                                    <input type="password" id="sec-new-password" class="form-control" placeholder="Min. 8 characters">
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label for="sec-confirm-password">Confirm New Password</label>
+                                    <input type="password" id="sec-confirm-password" class="form-control" placeholder="Re-type new password">
+                                </div>
+                                <div class="settings-group toggle-group mt-4">
+                                    <div class="setting-text">
+                                        <label class="setting-label-bold">Two-Factor Authentication (2FA)</label>
+                                        <p class="text-xs text-muted">Secure account logins with secondary temporary SMS/Authenticator keys.</p>
+                                    </div>
+                                    <label class="switch-toggle">
+                                        <input type="checkbox" id="security-2fa-switch">
+                                        <span class="slider-round"></span>
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-primary mt-4">Update Password</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sticky Premium Footer -->
+            <footer class="main-footer">
+                <div class="footer-top">
+                    <div class="footer-branding">
+                        <div class="logo-container">
+                            <div class="logo-icon mini">
+                                <i data-lucide="layers" class="logo-svg"></i>
+                            </div>
+                            <span class="logo-text">TaskFlow</span>
+                        </div>
+                        <p class="footer-tagline">Streamlining team collaboration with glassmorphism efficiency.</p>
+                    </div>
+                    <div class="footer-links-grid">
+                        <div class="footer-link-group">
+                            <span class="footer-heading">Platform</span>
+                            <a href="#dashboard" class="footer-link nav-link-trigger" data-target="dashboard-section">Dashboard</a>
+                            <a href="#projects" class="footer-link nav-link-trigger" data-target="projects-section">Projects</a>
+                            <a href="#tasks" class="footer-link nav-link-trigger" data-target="tasks-section">Kanban Board</a>
+                        </div>
+                        <div class="footer-link-group">
+                            <span class="footer-heading">Legal</span>
+                            <a href="#" class="footer-link footer-modal-trigger" data-modal="privacy">Privacy Policy</a>
+                            <a href="#" class="footer-link footer-modal-trigger" data-modal="terms">Terms of Service</a>
+                            <a href="#" class="footer-link footer-modal-trigger" data-modal="help">Help Center</a>
+                        </div>
+                    </div>
+                </div>
+                <hr class="footer-divider">
+                <div class="footer-bottom">
+                    <span class="footer-copyright">© 2026 TaskFlow Inc. All rights reserved.</span>
+                    <div class="footer-socials">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub"><i data-lucide="github"></i></a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Twitter/X"><i data-lucide="twitter"></i></a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- SIDE PANEL DRAWER: NOTIFICATIONS CENTER -->
+    <div class="side-panel-drawer" id="drawer-notifications">
+        <div class="drawer-header">
+            <div class="drawer-title-group">
+                <i data-lucide="bell" class="text-primary"></i>
+                <h3 class="drawer-title">Notifications</h3>
+            </div>
+            <button class="icon-btn" id="btn-close-notifications" aria-label="Close Notifications"><i data-lucide="x"></i></button>
+        </div>
+        <div class="drawer-body" id="notifications-list-container">
+            <!-- Dynamic updates -->
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-outline btn-xs btn-block" id="btn-mark-all-read">Mark all as read</button>
+        </div>
+    </div>
+
+    <!-- SIDE PANEL DRAWER: AI ASSISTANT PANEL -->
+    <div class="side-panel-drawer" id="drawer-ai">
+        <div class="drawer-header">
+            <div class="drawer-title-group">
+                <i data-lucide="sparkles" class="text-secondary"></i>
+                <h3 class="drawer-title">TaskFlow AI Assistant</h3>
+            </div>
+            <button class="icon-btn" id="btn-close-ai" aria-label="Close AI Assistant"><i data-lucide="x"></i></button>
+        </div>
+        <div class="drawer-body chat-body-scroller" id="ai-chat-body">
+            <div class="chat-message ai">
+                <div class="chat-avatar-wrapper">
+                    <i data-lucide="sparkles" class="text-secondary"></i>
+                </div>
+                <div class="chat-bubble">
+                    Hello Sarah! I can help you analyze your team's velocity, draft tasks, or locate items in your calendar. What would you like to build or check today?
+                </div>
+            </div>
+        </div>
+        <div class="drawer-footer">
+            <form id="ai-chat-form" class="chat-input-wrapper-form">
+                <input type="text" id="ai-chat-input" placeholder="Ask AI... (e.g. 'Summarize today's activities')" aria-label="Ask AI Assistant">
+                <button type="submit" class="btn btn-secondary btn-icon-only" aria-label="Send AI Query"><i data-lucide="send"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FLOATING CHAT WIDGET (TEAM CHAT) -->
+    <div class="team-chat-widget" id="team-chat-bubble-container">
+        <!-- Floating bubble trigger -->
+        <button class="chat-widget-trigger" id="team-chat-trigger" title="Team Chat" aria-label="Toggle Team Chat Window">
+            <i data-lucide="message-square" class="chat-icon"></i>
+            <i data-lucide="x" class="close-icon hidden"></i>
+            <span class="chat-badge">1</span>
+        </button>
+
+        <!-- Dynamic chat box -->
+        <div class="chat-widget-box hidden" id="team-chat-box">
+            <div class="chat-box-header">
+                <div class="chat-user-header-info">
+                    <div class="avatar-stack">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop&q=80" alt="Avatar" class="avatar-stacked-img">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&auto=format&fit=crop&q=80" alt="Avatar" class="avatar-stacked-img">
+                    </div>
+                    <div>
+                        <h4 class="chat-box-title">General Channel</h4>
+                        <span class="chat-box-subtext">Active workspace chat</span>
+                    </div>
+                </div>
+                <button class="icon-btn close-widget-btn" id="btn-close-chat-widget" aria-label="Close Chat Widget"><i data-lucide="chevron-down"></i></button>
+            </div>
+            <div class="chat-box-body" id="team-chat-body">
+                <div class="chat-msg">
+                    <span class="chat-msg-sender">Dave Miller</span>
+                    <p class="chat-msg-bubble">Hey Sarah, completed the database sync scripts. Can you check them in the files panel?</p>
+                </div>
+            </div>
+            <div class="chat-box-footer">
+                <form id="team-chat-form" class="widget-chat-input-form">
+                    <input type="text" id="team-chat-input" placeholder="Message general..." aria-label="Type message in general channel">
+                    <button type="submit" class="btn btn-primary btn-icon-only" aria-label="Send message"><i data-lucide="send"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DIALOG: QUICK ADD TASK -->
+    <div class="modal-backdrop" id="modal-quick-add">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3 class="modal-title"><i data-lucide="check-square" class="text-primary mr-2"></i>Quick Add Task</h3>
+                <button class="icon-btn" id="btn-close-task-modal" aria-label="Close Task Modal"><i data-lucide="x"></i></button>
+            </div>
+            <form id="quick-add-task-form">
+                <div class="modal-body">
+                    <div class="form-group mb-3">
+                        <label for="task-title-input">Task Title *</label>
+                        <input type="text" id="task-title-input" class="form-control" required placeholder="e.g. Fix login API endpoint cookies">
+                    </div>
+                    <div class="form-grid mb-3">
+                        <div class="form-group">
+                            <label for="task-status-input">Status</label>
+                            <select id="task-status-input" class="form-control">
+                                <option value="todo">To Do</option>
+                                <option value="progress">In Progress</option>
+                                <option value="review">Review</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-priority-input">Priority</label>
+                            <select id="task-priority-input" class="form-control">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid mb-3">
+                        <div class="form-group">
+                            <label for="task-assignee-input">Assignee</label>
+                            <select id="task-assignee-input" class="form-control">
+                                <!-- Options populated dynamically in app.js -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-date-input">Due Date</label>
+                            <input type="date" id="task-date-input" class="form-control">
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="task-labels-input">Labels (Comma-separated)</label>
+                        <input type="text" id="task-labels-input" class="form-control" placeholder="e.g. frontend, bug, docs">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancel-task-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- QUICK ADD TASK FLOATING ACTION BUTTON (FAB) -->
+    <button class="fab-btn" id="global-fab-add" title="Quick Add Task" aria-label="Floating Add Task Button">
+        <i data-lucide="plus"></i>
+    </button>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toast-wrapper"></div>
+
+    <!-- LEGAL MODALS (UI ONLY) -->
+    <div class="modal-backdrop" id="modal-legal">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="legal-modal-title">Terms and Policies</h3>
+                <button class="icon-btn" id="btn-close-legal-modal" aria-label="Close Legal Modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body max-h-400 overflow-y" id="legal-modal-body">
+                <!-- Legal information populated based on click -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="btn-close-legal-ok">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
